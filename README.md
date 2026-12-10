@@ -1,4 +1,4 @@
-# Sistema de Gestión de Comercio Electrónico (Monorepo)
+# 🌵 Tequilería Isabelita — Sistema de Gestión (Monorepo)
 
 ## Información Institucional
 * **Institución:** Instituto Sanmiguelense
@@ -9,31 +9,37 @@
 ---
 
 ## Descripción del Proyecto
-Aplicación web desarrollada sobre una arquitectura monorepo. Integra un backend construido con NestJS y TypeORM para la persistencia en PostgreSQL, junto a un frontend desarrollado en Angular.
 
-## Estrategia Arquitectónica
-* **Backend:** REST API modular con autenticación JWT, guards por roles, validación con DTOs y almacenamiento relacional.
-* **Frontend:** SPA reactiva con manejo de estado, interceptores HTTP, componentes modulares y protección de rutas.
+Aplicación web desarrollada sobre una arquitectura **monorepo**, compuesta por:
 
-USUARIO Y CONTRAEÑA DE PRUEBA, se pueden generar y registrar mas 
-ymariaisabel647@gmail.com
-369369
-Maria Isabel Yañez Ramirez 
+* **Backend:** API REST construida con **NestJS** y **TypeORM**, con autenticación **JWT**, guards por roles, validación con DTOs y persistencia relacional en **MySQL / MariaDB**.
+* **Frontend:** SPA desarrollada en **Angular**, con manejo de estado, interceptores HTTP, componentes modulares y protección de rutas.
 
-instrucciones para ejecutar correctamente el proyecto 
+---
 
-# 🌵 Tequilería Isabelita - Sistema de Gestión
+## 🔑 Usuario de prueba
 
-Este proyecto consta de un Frontend desarrollado en **Angular** y un Backend desarrollado en **NestJS**.
+La aplicación permite registrar nuevos usuarios, pero también puedes iniciar sesión con esta cuenta de prueba:
+
+| Correo | Contraseña |
+| --- | --- |
+| `ymariaisabel647@gmail.com` | `369369` |
 
 ---
 
 ## 📋 Requisitos Previos
 
-Antes de comenzar, asegúrate de tener instalado en tu equipo:
-- [Node.js](https://nodejs.org/) (Versión 18 o superior)
-- [npm](https://www.npmjs.com/) (Viene incluido con Node.js)
-- Tu gestor de base de datos (PostgreSQL / MySQL según aplique).
+Antes de comenzar, asegúrate de tener instalado:
+
+- [Node.js](https://nodejs.org/) **v18 o superior**
+- [npm](https://www.npmjs.com/) (incluido con Node.js)
+- **MySQL** o **MariaDB** (servidor local o vía Docker)
+
+Verifica las versiones con:
+```bash
+node -v
+npm -v
+```
 
 ---
 
@@ -41,90 +47,120 @@ Antes de comenzar, asegúrate de tener instalado en tu equipo:
 
 ### 1. Clonar el repositorio
 ```bash
-git clone <URL_DE_TU_REPOSITORIO_EN_GITHUB>
-cd sistema-gestion-app
+git clone https://github.com/Isayanez/sistema-gestion-tequileria.git
+cd sistema-gestion-tequileria
+```
 
-2. Configurar la Base de Datos 🛢️
-Crea una base de datos local llamada tequileria_db (o el nombre configurado en el backend).
+### 2. Crear la base de datos
 
-Importa el archivo backend/tequileria_db.sql utilizando tu cliente de base de datos o consola SQL.
+Inicia tu servidor de MySQL y crea la base de datos. Las **tablas se crean automáticamente** al arrancar el backend (`synchronize: true`), por lo que **no necesitas importar ningún script SQL**.
 
-Revisa o crea el archivo .env en la carpeta backend/ si requiere credenciales de conexión:
+```bash
+mysql -u root -p -e "CREATE DATABASE gestion_db CHARACTER SET utf8mb4;"
+```
 
-PORT=3000
-DB_HOST=localhost
-DB_PORT=5432
-DB_USER=tu_usuario
-DB_PASSWORD=tu_contraseña
-DB_NAME=tequileria_db
+> Si tu MySQL no tiene contraseña para `root`, puedes quitar el `-p`.
 
-Ejecutar el Backend (NestJS) ⚙️
-Abre una terminal y ejecuta los siguientes comandos:
+### 3. Configurar el archivo `.env` del backend
 
+El archivo `.env` **no se incluye** en el repositorio por seguridad. Cópialo desde el ejemplo:
+
+```bash
+cd backend
+cp .env.example .env
+```
+
+Luego edita `backend/.env` con tus datos de conexión:
+
+```env
+PORT=3001
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_USERNAME=root
+DB_PASSWORD=
+DB_NAME=gestion_db
+JWT_SECRET=cambia_esta_clave_secreta
+```
+
+> Ajusta `DB_USERNAME`, `DB_PASSWORD` y `DB_PORT` según tu instalación de MySQL
+> (por defecto MySQL usa el puerto **3306**).
+
+### 4. Ejecutar el Backend (NestJS) ⚙️
+
+En una terminal:
+```bash
 cd backend
 npm install
 npm run start:dev
+```
 
-El servidor backend iniciará en http://localhost:3000
+El servidor API quedará disponible en: **http://localhost:3001/api**
 
-Ejecutar el Frontend (Angular) 💻
-Abre otra terminal diferente y ejecuta los siguientes comandos:
+### 5. Ejecutar el Frontend (Angular) 💻
 
-Bash
-
+En **otra** terminal:
+```bash
 cd frontend
 npm install
 npx ng serve
+```
 
-La aplicación web se abrirá en http://localhost:4200
+La aplicación se abrirá en: **http://localhost:4200**
 
-Funcionalidades Principales
-Inicio con bienvenida personalizada.
+---
 
-Catálogo interactivo de tequilas con filtro automático de productos.
+## 🍎 Notas para macOS
 
-Modal para consultar el detalle de stock y precio de cada producto.
+1. **Verificar permisos del proyecto** (si `npm install` falla por permisos):
+   ```bash
+   chmod -R 755 .
+   ```
+2. Si el sistema bloquea el acceso al puerto, revisa que no haya otro servicio usándolo.
+3. Al ejecutar `npx ng serve`, Angular abrirá la app en tu navegador por defecto.
+4. Si `npm install` requiere permisos, evita usar `sudo` con npm y corrige los permisos de la carpeta (paso 1).
 
-importante clonar el repositorio, ejecutar npm install en ambas carpetas e importar la base de datos
+---
 
+## 🧩 Estructura del Proyecto
 
-para MAC OS
+```
+sistema-gestion-tequileria/
+├── backend/            # API REST (NestJS + TypeORM + MySQL)
+│   ├── src/
+│   │   ├── auth/       # Autenticación JWT y usuarios
+│   │   ├── clients/    # Gestión de clientes
+│   │   ├── products/   # Gestión de productos
+│   │   ├── orders/     # Gestión de pedidos
+│   │   ├── seed/       # Datos iniciales
+│   │   └── common/     # Utilidades y DTOs compartidos
+│   ├── .env.example    # Plantilla de variables de entorno
+│   └── package.json
+├── frontend/           # SPA (Angular)
+│   └── src/
+└── README.md
+```
 
-🍎 Instrucciones para macOS
-1. Requisitos previos en Mac
-Abrir la Terminal de macOS (Cmd + Espacio, escribir Terminal y presionar Enter).
+---
 
-Verificar que tenga instalados Node.js y npm ejecutando:
+## ✨ Funcionalidades Principales
 
-node -v
-npm -v
+- Inicio de sesión y registro con autenticación **JWT**.
+- Inicio con bienvenida personalizada.
+- Catálogo interactivo de tequilas con filtro automático de productos.
+- Modal para consultar el detalle de stock y precio de cada producto.
+- Gestión de clientes y pedidos.
+- Protección de rutas según el rol del usuario.
 
+---
 
-Clonar y configurar la Base de Datos
-Clonar el repositorio:
-git clone https://github.com/Isayanez/Extra-paginas.git
-cd Extra-paginas
+## 🛠️ Tecnologías Utilizadas
 
-Si usa PostgreSQL vía Terminal o App (como Postico o pgAdmin), importar el script SQL:
+- **Backend:** NestJS, TypeORM, MySQL/MariaDB, JWT, bcrypt
+- **Frontend:** Angular, TypeScript, RxJS
+- **Herramientas:** Node.js, npm
 
-psql -U postgres -d tequileria_db -f backend/tequileria_db.sql
+---
 
-Ejecutar Backend y Frontend
-Terminal 1 (Backend - NestJS):
+## 📄 Licencia
 
-
-cd backend
-npm install
-npm run start:dev
-
-Terminal 2 (Frontend - Angular):
-
-cd frontend
-npm install
-npx ng serve
-
-📌 Notas útiles para macOS:
-Si en Mac la terminal le da algún error de permisos al instalar paquetes, puede usar sudo npm install o ajustar los permisos de la carpeta del proyecto con chmod -R 755 ..
-
-Al ejecutar npx ng serve, Angular abrirá la aplicación en http://localhost:4200 en Safari, Chrome o cualquier navegador predeterminado de macOS.
-
+Proyecto académico desarrollado para la asignatura **Páginas Web II** del Instituto Sanmiguelense.
