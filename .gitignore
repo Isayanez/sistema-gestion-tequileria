@@ -1,0 +1,24 @@
+# Dependencias
+node_modules/
+**/node_modules/
+
+# Base de datos local y volúmenes
+db_data/
+
+# Logs
+*.log
+logs/
+
+# Compilados
+dist/
+**/dist/
+
+# Entorno (secretos)
+.env
+**/.env
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

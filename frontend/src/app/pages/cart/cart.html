@@ -1,0 +1,66 @@
+<app-navbar />
+
+<div class="cart-container">
+  <h2>Mi Carrito de Compras</h2>
+
+  @if (ordered()) {
+    <div class="success-message">
+      ✅ ¡Gracias por tu pedido en Tequilería Isabelita! Pronto nos pondremos en contacto para confirmar la entrega.
+    </div>
+  }
+
+  @if (cartService.items().length === 0) {
+    <p class="empty-cart">Tu carrito está vacío. <a routerLink="/products">Ver productos</a></p>
+  } @else {
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Precio</th>
+          <th>Cantidad</th>
+          <th>Subtotal</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of cartService.items(); track item.product.id) {
+          <tr>
+            <td>
+              <div class="cart-product">
+                <img
+                  [src]="item.product.image || 'agave.png'"
+                  [alt]="item.product.nombre"
+                  class="cart-img"
+                />
+                <span>{{ item.product.nombre }}</span>
+              </div>
+            </td>
+            <td>${{ item.product.precio }}</td>
+            <td>
+              <div class="qty-controls">
+                <button (click)="decrease(item.product.id)">−</button>
+                <span>{{ item.quantity }}</span>
+                <button (click)="increase(item.product.id)">+</button>
+              </div>
+            </td>
+            <td>${{ item.quantity * item.product.precio }}</td>
+            <td>
+              <button class="btn-remove" (click)="remove(item.product.id)">Eliminar</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3" class="total-label">Total</td>
+          <td colspan="2" class="total-value">${{ cartService.total() }}</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="cart-actions">
+      <button class="btn-secondary" (click)="clear()">Vaciar carrito</button>
+      <button class="btn-primary" (click)="checkout()">Realizar pedido</button>
+    </div>
+  }
+</div>

@@ -1,0 +1,70 @@
+<app-navbar />
+
+<div class="products-container">
+  <h2>Catálogo de Tequilas</h2>
+  <p class="subtitle">Haz clic en cualquier producto para ver su detalle.</p>
+
+  @if (loading()) {
+    <p>Cargando productos...</p>
+  } @else if (error()) {
+    <div class="error-message">{{ error() }}</div>
+  } @else {
+    <div class="product-grid">
+      @for (product of products(); track product.id) {
+        <div class="product-card" (click)="openDetail(product)">
+          <div class="product-image-container">
+            <img
+              [src]="product.image || 'agave.png'"
+              [alt]="product.nombre"
+              class="product-image"
+            />
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">{{ product.nombre }}</h3>
+            <p class="product-stock">Disponible: {{ product.stock }} piezas</p>
+            <p class="product-price">${{ product.precio }}</p>
+            <button
+              class="btn-cart"
+              (click)="addToCart(product); $event.stopPropagation()"
+            >
+              🛒 Agregar al carrito
+            </button>
+          </div>
+        </div>
+      } @empty {
+        <p class="empty-message">No hay productos disponibles.</p>
+      }
+    </div>
+  }
+</div>
+
+<!-- Ventana Modal de Detalle -->
+@if (selectedProduct(); as product) {
+  <div class="modal-overlay" (click)="closeDetail()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <button class="close-btn" (click)="closeDetail()">&times;</button>
+
+      <div class="modal-body">
+        <div class="modal-image-container">
+          <img
+            [src]="product.image || 'agave.png'"
+            [alt]="product.nombre"
+            class="product-modal-img"
+          />
+        </div>
+
+        <div class="modal-info">
+          <h3>{{ product.nombre }}</h3>
+          <p class="product-price">${{ product.precio }}</p>
+          <div class="divider"></div>
+          <h4>Descripción:</h4>
+          <p class="product-description">{{ product.description || 'Producto artesanal de Tequilería Isabelita.' }}</p>
+          <p class="product-stock"><strong>Disponibles:</strong> {{ product.stock }} piezas</p>
+          <button class="btn-cart modal-cart-btn" (click)="addToCart(product)">
+            🛒 Agregar al carrito
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
